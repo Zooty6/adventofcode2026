@@ -6,12 +6,11 @@ val slf4jVersion = "2.0.20"
 plugins {
     id("java")
     id("application")
+    id("aoc-download")
 }
 
 group = "dev.zooty"
 version = "1.0-SNAPSHOT"
-
-apply(from  = "gradle/aoc-download.gradle.kts")
 
 repositories {
     mavenCentral()

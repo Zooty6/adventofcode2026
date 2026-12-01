@@ -1,3 +1,5 @@
+import org.gradle.api.GradleException
+import java.io.File
 import java.net.HttpURLConnection
 import java.net.URI
 
@@ -20,7 +22,7 @@ fun downloadInput(day: Int, session: String, targetFile: File) {
     }
 }
 
-val downloadInputs by tasks.registering {
+val downloadInputs = tasks.register("downloadInputs") {
     group = "aoc"
     description = "Downloads Advent of Code inputs for all Day implementations (Day*.java)."
 
