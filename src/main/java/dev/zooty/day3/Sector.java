@@ -1,8 +1,5 @@
 package dev.zooty.day3;
 
-import lombok.RequiredArgsConstructor;
-
-@RequiredArgsConstructor
 public enum Sector {
     TREE,
     GROUND;

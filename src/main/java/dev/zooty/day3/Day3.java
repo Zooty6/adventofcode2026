@@ -9,11 +9,11 @@ public class Day3 implements Day {
 
     @Override
     public String getSolution1() {
-        return String.valueOf(new Forest(getInputReader()).getSquareNumber());
+        return String.valueOf(new Forest(getInputReader()).getSquareNumber(false));
     }
 
     @Override
     public String getSolution2() {
-        return "";
+        return String.valueOf(new Forest(getInputReader()).getSquareNumber(true));
     }
 }
