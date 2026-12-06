@@ -48,7 +48,7 @@ public class Microwave {
     }
 
     private Stream<List<Button>> getAllCombinations(int maxSize) {
-        if (maxSize < 1 || buttons.isEmpty()) {
+        if (maxSize < 1) {
             return Stream.empty();
         }
         return Stream.concat(getCombinations(maxSize), getAllCombinations(maxSize - 1));
