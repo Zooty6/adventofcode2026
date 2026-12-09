@@ -1,6 +1,7 @@
 package dev.zooty.day8;
 
 import dev.zooty.Day;
+import dev.zooty.Ignored;
 import lombok.Getter;
 
 public class Day8 implements Day {
@@ -13,6 +14,7 @@ public class Day8 implements Day {
     }
 
     @Override
+    @Ignored(reason = "Not yet implemented")
     public String getSolution2() {
         return "";
     }

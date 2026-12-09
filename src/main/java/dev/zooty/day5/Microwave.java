@@ -16,7 +16,6 @@ public class Microwave {
         buttons = Pattern.compile(BUTTON_REGEX).matcher(input).results()
                 .map(matchResult -> matchResult.group(1))
                 .map(Button::ofString)
-                .sorted()
                 .toList();
     }
 
@@ -48,10 +47,9 @@ public class Microwave {
     }
 
     private Stream<List<Button>> getAllCombinations(int maxSize) {
-        if (maxSize < 1) {
-            return Stream.empty();
-        }
-        return Stream.concat(getCombinations(maxSize), getAllCombinations(maxSize - 1));
+        return maxSize < 1
+                ? Stream.empty()
+                : Stream.concat(getCombinations(maxSize), getAllCombinations(maxSize - 1));
     }
 
     private Stream<List<Button>> getCombinations(int maxSize) {
@@ -65,10 +63,10 @@ public class Microwave {
     }
 
     private int pressFromZero(List<? extends Button> buttonSubList) {
-        int value = 0;
-        for (Button button : buttonSubList) {
-            value = button.press(value);
-        }
-        return value;
+        return buttonSubList
+                .stream()
+                .reduce(0,
+                        (accumulator, button) -> button.press(accumulator),
+                        Integer::sum);
     }
 }
