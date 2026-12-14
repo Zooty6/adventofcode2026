@@ -53,6 +53,10 @@ public class LightingSystem {
                 .getId();
     }
 
+    public String get2026Coordinates() {
+        return null;
+    }
+
     private static boolean allNodesAreSameDistance(List<LightNode.NodeDistance> nodeDistances) {
         int distance = nodeDistances.getFirst().distance();
         for (LightNode.NodeDistance nodeDistance : nodeDistances) {
